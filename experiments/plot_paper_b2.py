@@ -50,9 +50,9 @@ def plot_clipped_bank():
             label=rf"$\kappa={kappa}$",
         )
     ax.set_xscale("log", base=2)
-    ax.set_xlabel(r"normalized selectivity budget $P/\kappa$")
-    ax.set_ylabel(r"worst tested annihilator gap")
-    ax.set_title(rf"Canonical clipped bank ($n={width}$)")
+    ax.set_xlabel(r"normalized rate budget $P/\kappa$")
+    ax.set_ylabel(r"worst tested readout error")
+    ax.set_title(rf"Eight-state model ($n={width}$)")
     ax.grid(True, which="both", alpha=0.25)
     ax.legend(frameon=False)
     fig.savefig(FIGURE_DIR / "clipped_bank_gap.pdf", bbox_inches="tight")
@@ -75,7 +75,7 @@ def plot_hankel_rank():
     kappas = np.array([4, 8, 16, 32])
     best_ranks = []
     for kappa in kappas:
-        length = 4 * kappa
+        length = 128
         ranks = []
         for seed in range(20):
             sequences = selector_sequences(kappa, length, seed)
@@ -83,16 +83,8 @@ def plot_hankel_rank():
         best_ranks.append(max(ranks))
 
     fig, ax = plt.subplots(figsize=(5.4, 3.5), constrained_layout=True)
-    ax.plot(kappas, best_ranks, "o-", linewidth=1.8, label="best tested sequence")
-    slope, intercept = np.polyfit(kappas, best_ranks, 1)
-    ax.plot(
-        kappas,
-        slope * kappas + intercept,
-        "--",
-        linewidth=1.2,
-        label=rf"linear fit: ${slope:.2f}\kappa{intercept:+.1f}$",
-    )
-    ax.set_xlabel(r"time-warp ratio $\kappa$")
+    ax.plot(kappas, best_ranks, "o-", linewidth=1.8, label="maximum over tested sequences")
+    ax.set_xlabel(r"time constant ratio $\kappa$")
     ax.set_ylabel(r"effective Hankel rank")
     ax.set_title(r"threshold $\sigma_j(H)/\sqrt{m}>10^{-3}$")
     ax.grid(True, alpha=0.25)
