@@ -1,0 +1,15 @@
+[project]
+name = "selective-forgetting-state-dimension"
+version = "0.1.0"
+description = "State-dimension bounds for approximating selective forgetting with fixed recurrent dynamics"
+requires-python = ">=3.12"
+dependencies = [
+    "jax>=0.9.2",
+    "jaxlib>=0.9.2",
+    "matplotlib>=3.10.8",
+    "mujoco>=3.6.0",
+    "ncps>=1.0.1",
+    "numpy>=2.4.4",
+    "scipy>=1.17.1",
+    "torch>=2.11.0",
+]

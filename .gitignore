@@ -1,0 +1,9 @@
+# Track only the files needed to reproduce Figure 1.
+*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/uv.lock
+!/experiments/
+!/experiments/plot_paper_b2.py
+!/experiments/b2_sanity_annihilator.py
