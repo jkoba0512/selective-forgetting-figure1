@@ -11,3 +11,5 @@ uv run --locked python experiments/plot_paper_b2.py
 ```
 
 The script writes both panels to `paper/figures/` as `clipped_bank_gap.pdf` and `hankel_effective_rank.pdf`. The helper module `experiments/b2_sanity_annihilator.py` supplies the sequence generators and numerical routines.
+
+The [numerical data](data/) give the coordinates of all points in both panels.

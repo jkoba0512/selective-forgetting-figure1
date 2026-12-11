@@ -1,0 +1,5 @@
+kappa,horizon,normalized_singular_value_threshold,maximum_tested_effective_rank
+4,128,0.001,9
+8,128,0.001,28
+16,128,0.001,44
+32,128,0.001,59
